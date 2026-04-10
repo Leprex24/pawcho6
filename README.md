@@ -1,6 +1,12 @@
-# Docker Lab 5
+# Docker Lab 6
 
-Aplikacja wykorzystuje obraz scratch połączony z Alpine minirootfs.
+Rozszerzenie zadania z laboratorium 5.
+Aplikacja zbudowana przy użyciu:
+
+* wieloetapowego Dockerfile
+* mechanizmu BuildKit
+* klonowania repozytorium przez SSH
+* serwera Nginx
 
 Aplikacja wyświetla:
 
@@ -8,23 +14,31 @@ Aplikacja wyświetla:
 * hostname
 * wersję aplikacji
 
+## Obraz Docker (GHCR)
+Dostępny na ghcr.io/leprex24/pawcho6:lab6
+Powiązany z github, jest publiczny i powiązany z repozytorium pawcho6
 
 ## Budowa obrazu
 
 ```bash
-docker build -t aplikacja-lab5 --build-arg VERSION=2.0 .
+$env:DOCKER_BUILDKIT=1
+docker build --ssh default -t pawcho6:lab6 .
 ```
 
 
 ## Uruchomienie
 
 ```bash
-docker run -d -p 8080:80 aplikacja-lab5
+docker run -d -p 8080:80 ghcr.io/leprex24/pawcho6:lab6
 ```
 
 
 ## Sprawdzenie działania
-
+Przeglądarka:
+```bash
+http://localhost:8080
+```
+lub:
 ```bash
 curl http://localhost:8080
 ```
@@ -45,6 +59,19 @@ Przykładowy wynik:
 </body>
 </html>
 ```
+
+## Wykorzystanie SSH w Dockerfile
+
+Repozytorium jest klonowane podczas builda za pomocą:
+```bash
+RUN --mount=type=ssh \
+git clone git@github.com:Leprex24/pawcho6.git .
+```
+### Do poprawnego działania wymagane jest:
+
+* skonfigurowane SSH
+* uruchomiony ssh-agent
+* użycie flagi --ssh podczas build
 
 
 ## HEALTHCHECK
