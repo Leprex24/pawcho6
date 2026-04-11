@@ -1,6 +1,6 @@
 # Docker Lab 6
 
-Rozszerzenie zadania z laboratorium 5.
+Rozszerzenie zadania z laboratorium 5 z wykorzystaniem klucza i tokenu utworzonego w trakcie zajęć.
 Aplikacja zbudowana przy użyciu:
 
 * wieloetapowego Dockerfile
